@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Card UI</title>
+    <style>
+     * {
+ margin: 0;
+ padding: 0;
+ box-sizing: border-box;
+ font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+ height: 100vh;
+ display: flex;
+ justify-content: center;
+ align-items: center;
+ background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.card {
+ display: flex;
+ background: white;
+ width: 750px;
+ border-radius: 20px;
+ overflow: hidden;
+ box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+/* Left Section */
+.card-left {
+ flex: 1;
+ background: #f0f2f5;
+ display: flex;
+ justify-content: center;
+ align-items: center;
+ padding: 40px;
+ position: relative;
+}
+
+.book-container {
+ position: relative;
+ box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+.book-container img {
+ width: 200px;
+ display: block;
+ border-radius: 5px;
+}
+
+.badge-year {
+ position: absolute;
+ top: -10px;
+ right: -15px;
+ background: #7b68ee;
+ color: white;
+ padding: 15px 10px;
+ border-radius: 50%;
+ font-size: 12px;
+ font-weight: bold;
+}
+
+/* Right Section */
+.card-right {
+ flex: 1.5;
+ padding: 40px;
+ display: flex;
+ flex-direction: column;
+ justify-content: center;
+}
+
+h1 {
+ font-size: 32px;
+ color: #1a1a1a;
+ margin-bottom: 5px;
+}
+
+.author {
+ color: #7b68ee;
+ font-weight: 600;
+ margin-bottom: 20px;
+}
+
+.description {
+ font-size: 14px;
+ color: #666;
+ line-height: 1.6;
+ margin-bottom: 25px;
+}
+
+.tags {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 10px;
+ margin-bottom: 30px;
+}
+
+.tag {
+ background: #f0f2f5;
+ padding: 8px 12px;
+ border-radius: 8px;
+ font-size: 12px;
+ color: #444;
+}
+
+.tag.gold {
+ background: #fff9e6;
+ border: 1px solid #ffeeba;
+}
+
+/* Buttons */
+.actions {
+ display: flex;
+ gap: 15px;
+}
+
+button {
+ padding: 12px 20px;
+ border-radius: 10px;
+ cursor: pointer;
+ font-weight: 600;
+ font-size: 13px;
+ transition: transform 0.2s;
+}
+
+.btn-primary {
+ background: linear-gradient(to right, #7b68ee, #6a5acd);
+ color: white;
+ border: none;
+}
+
+.btn-secondary {
+ background: white;
+ color: #7b68ee;
+ border: 2px solid #7b68ee;
+}
+
+button:hover {
+ transform: translateY(-2px);
+}
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="card-left">
+            <div class="book-container">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjXsKzxYa4axv1ap5Qe2BAiw9DTMtwDPrB_g&s" alt="Party of Two Cover">
+                <span class="badge-year">2020</span>
+            </div>
+        </div>
+
+        <div class="card-right">
+            <h1>Party of Two</h1>
+            <p class="author">✍️ Jasmine Guillory</p>
+            <p class="description">
+                A romance novel about a Black woman and a white man who have a meet-cute and start a casual long-distance relationship, exploring the impact of race on their connection.
+            </p>
+            
+            <div class="tags">
+                <span class="tag">📚 Romance</span>
+                <span class="tag">📅 Published 2020</span>
+                <span class="tag gold">⭐ Featured Today</span>
+            </div>
+
+            <div class="actions">
+                <button class="btn-primary">Discover More Books</button>
+                <button class="btn-secondary">Add to List</button>
+            </div>
+        </div>
+    </div>
+
+    <script>// Simple interaction to log when buttons are clicked
+     document.querySelectorAll('button').forEach(button => {
+      button.addEventListener('click', () => {
+          alert(`You clicked: ${button.innerText}`);
+      });
+     });
+     </script>
+</body>
+</html>
